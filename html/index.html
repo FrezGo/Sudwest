@@ -6,8 +6,28 @@
 <title>Sudwest Brauerei</title>
 <meta name="description" content="[Platzhalter: Kurzbeschreibung der Brauerei für Suchmaschinen]">
 <link rel="stylesheet" href="style.css">
+<script src="agegate.js"></script>
 </head>
 <body>
+
+<div class="agegate" id="agegate" role="dialog" aria-modal="true" aria-labelledby="agegate-title">
+  <div class="agegate-box">
+    <p class="logo">Sudwest</p>
+    <div id="agegate-ask">
+      <h2 id="agegate-title">Bist du mindestens 18 Jahre alt?</h2>
+      <p>Auf dieser Seite geht es um alkoholische Getränke.</p>
+      <div class="agegate-buttons">
+        <button type="button" class="btn" id="agegate-yes">Ja, ich bin 18 oder älter</button>
+        <button type="button" class="btn btn-secondary" id="agegate-no">Nein</button>
+      </div>
+    </div>
+    <div id="agegate-denied" hidden>
+      <h2>Schade!</h2>
+      <p>Diese Seite ist erst ab 18 Jahren. Komm gerne später wieder.</p>
+    </div>
+    <p class="agegate-legal"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="wrap">

@@ -219,3 +219,71 @@ h1, h2, h3 {
 .footer-links { display: flex; gap: 20px; }
 
 .legal ul { margin: 0 0 12px; padding-left: 20px; }
+
+/* Altersabfrage */
+
+.agegate { display: none; }
+
+.agegate-open body { overflow: hidden; }
+
+.agegate-open .agegate {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+}
+
+.agegate-box {
+  max-width: 440px;
+  text-align: center;
+}
+
+.agegate-box .logo {
+  display: block;
+  margin: 0 0 32px;
+  font-size: 1.8rem;
+}
+
+.agegate-box h2 {
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+}
+
+.agegate-box p { margin: 0 0 24px; }
+
+.agegate-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.agegate-legal {
+  margin-top: 40px !important;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.agegate-legal a { color: var(--muted); }
+
+.btn {
+  font: inherit;
+  cursor: pointer;
+  padding: 10px 20px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn:hover { background: #723c1c; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-secondary:hover { background: var(--bg-alt); }

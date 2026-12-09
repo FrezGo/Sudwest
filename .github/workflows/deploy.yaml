@@ -3,6 +3,7 @@ name: Build and Push Docker Image
 on:
   push:
     branches: ['main']
+  workflow_dispatch:
 
 jobs:
   build-and-push:
@@ -22,8 +23,11 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Image bauen und pushen
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ghcr.io/frezgo/sudwest:latest
+          # "latest" für Watchtower, Commit-Tag zum Zurückrollen
+          tags: |
+            ghcr.io/frezgo/sudwest:latest
+            ghcr.io/frezgo/sudwest:${{ github.sha }}
