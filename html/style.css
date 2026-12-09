@@ -215,3 +215,7 @@ h1, h2, h3 {
   .section { padding: 48px 0; }
   .places li { flex-direction: column; gap: 2px; }
 }
+
+.footer-links { display: flex; gap: 20px; }
+
+.legal ul { margin: 0 0 12px; padding-left: 20px; }
