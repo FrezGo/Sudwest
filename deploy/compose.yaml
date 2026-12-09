@@ -1,4 +1,4 @@
-# Stack für Dockge. Inhalt in den bestehenden Sudwest-Stack übernehmen.
+# Stack für Dockge. Update: im Stack auf "Update" klicken, dann wird das neue Image geholt.
 services:
   web:
     image: ghcr.io/frezgo/sudwest:latest
@@ -6,21 +6,3 @@ services:
     # Port so lassen, wie er für den cloudflared-Tunnel aktuell eingerichtet ist
     ports:
       - "8080:80"
-    labels:
-      # Nur Container mit diesem Label werden von Watchtower aktualisiert
-      - com.centurylinklabs.watchtower.enable=true
-
-  watchtower:
-    # Gepflegter Fork des eingestellten containrrr/watchtower
-    image: nickfedor/watchtower:latest
-    restart: unless-stopped
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    environment:
-      - TZ=Europe/Berlin
-      # Nur Container mit dem Label oben anfassen, andere Stacks bleiben unberührt
-      - WATCHTOWER_LABEL_ENABLE=true
-      # Alle 5 Minuten auf ein neues Image prüfen
-      - WATCHTOWER_POLL_INTERVAL=300
-      # Alte Images nach dem Update löschen
-      - WATCHTOWER_CLEANUP=true
